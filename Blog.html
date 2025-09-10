@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>용준의 블로그</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+    }
+    form {
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      font-size: 14px;
+      box-sizing: border-box; /* 입력창 넘침 방지 */
+    }
+    article {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    article h2 {
+      margin: 0 0 10px;
+    }
+    .delete-btn {
+      display: block;
+      margin-left: auto; /* 오른쪽 정렬 */
+      margin-top: 10px;
+      background: #ff5c5c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .delete-btn:hover {
+      background: #e60000;
+    }
+  </style>
+</head>
+<body>
+  <h1>용준의 블로그</h1>
+
+  <!-- 글쓰기 폼 -->
+  <form id="postForm">
+    <input type="text" id="title" placeholder="제목을 입력해 주세요" required>
+    <textarea id="content" rows="4" placeholder="내용을 입력해 주세요" required></textarea>
+    <button type="submit">글 올리기</button>
+  </form>
+
+  <!-- 블로그 글 영역 -->
+  <div id="posts">
+    <article>
+      <h2>크로스플랫폼프로그래밍</h2>
+      <p>Blog 만들기 과제</p>
+      <button class="delete-btn">삭제</button>
+    </article>
+  </div>
+
+  <script>
+    const form = document.getElementById("postForm");
+    const posts = document.getElementById("posts");
+
+    // 글쓰기 이벤트
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value;
+      const content = document.getElementById("content").value;
+
+      // 새로운 글(article) 생성
+      const article = document.createElement("article");
+      article.innerHTML = `
+        <h2>${title}</h2>
+        <p>${content}</p>
+        <button class="delete-btn">삭제</button>
+      `;
+
+      // 삭제 버튼 이벤트 추가
+      article.querySelector(".delete-btn").addEventListener("click", function() {
+        article.remove();
+      });
+
+      posts.prepend(article);
+      form.reset();
+    });
+
+    // 기본 글 삭제 버튼에도 기능 부여
+    document.querySelectorAll(".delete-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        btn.parentElement.remove();
+      });
+    });
+  </script>
+</body>
+</html>
